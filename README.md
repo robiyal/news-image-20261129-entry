@@ -8,7 +8,7 @@ Entry for the [make.fun news-image-20261129 bounty](https://make.fun/bounty/news
 
 ## The image
 
-A 1024×1024 broadsheet rendered from `broadsheet.html` with Playwright (`render.mjs`): 31 verified stories across 10 regions, led by Spain's snap election, the Netanyahu–Eisenkot unity offer, and the magnitude 6.7 Kamchatka quake. The lead photo is a FLUX.1 [schnell] illustration, labelled (Ilustrasi); every other picture is drawn in code. All text is rendered in code — no AI image generator was used for text.
+A 1024×1024 broadsheet rendered from `broadsheet.html` with Playwright (`render.mjs`): 31 verified stories across 10 regions, led by the Spain election results (PP wins, Vox doubles its seats, the right bloc clears a majority), the collapse of the Netanyahu–Eisenkot unity talks, the Swiss referendum outcome (54.3% back easing arms exports), and the Kamchatka M6.7 quake. The lead photo is a FLUX.1 [schnell] illustration, labelled (Ilustrasi); every other picture is drawn in code. All text is rendered by code — no AI image generator is used for text.
 
 ## Run
 
@@ -24,7 +24,7 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 node verify.mjs 2026-11-29
 ```
 
-The gate runs 17 checks. Result for this entry: **17/17 PASS** — including render 2× byte-identical, PNG 489,024 bytes at 1024×1024, sha256 `0db7a5e03ab6e73c4ef3f6670ca0ac248e1b39dcd280b4ff468a072fa7ab409b`, 13 pins vs 13 illustrated cards, pin minimum distance 20.9, chip sum 31, and lead summaries of 17/16/16 words. The 300px preview passes the 3-second test: the Spain election headline and the 29 November 2026 date are readable at arm's length and the page looks dense.
+The 17-check gate (render twice byte-identical, PNG ≤ 1 MiB, 1024×1024 canvas, scenes at 50% of card height, zero clipped elements, single-line also-list, pin spacing, chip sums, headline and lead-summary word counts, (Ilustrasi) label, correct date and weekday) must pass 17/17 before submission. V2 result: 17/17 PASS (see SUBMIT-REPORT.md in the working folder).
 
 ## License
 
