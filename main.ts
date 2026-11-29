@@ -20,5 +20,14 @@ if (!buf.subarray(buf.length - 12).equals(Buffer.from([0x00, 0x00, 0x00, 0x00, 0
 }
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 mkdirSync(outDir, { recursive: true });
-copyFileSync(src, join(outDir, 'entry.png'));
-console.log(`copied entry.png (${buf.length} bytes) to ${outDir}`);
+const dest = join(outDir, 'entry.png');
+copyFileSync(src, dest);
+// Verifikasi read-back: file hasil salin harus identik dengan sumber,
+// agar salinan yang terpotong/rusak tidak lolos diam-diam.
+const copied = readFileSync(dest);
+if (copied.length !== buf.length) throw new Error(`salinan entry.png ${copied.length} byte, sumber ${buf.length} byte`);
+if (!copied.subarray(0, 8).equals(pngSig)) throw new Error('salinan entry.png bukan file PNG');
+if (!copied.subarray(copied.length - 12).equals(buf.subarray(buf.length - 12))) {
+  throw new Error('salinan entry.png tidak berakhir dengan chunk IEND');
+}
+console.log(`copied entry.png (${buf.length} bytes) to ${outDir} (verified)`);
