@@ -8,7 +8,7 @@ Entry for the [make.fun news-image-20261129 bounty](https://make.fun/bounty/news
 
 ## The image
 
-A 1024×1024 broadsheet rendered from `broadsheet.html` with Playwright (`render.mjs`): 31 verified stories across 10 regions, led by the Spain election results (PP wins, Vox doubles its seats, the right bloc clears a majority), the collapse of the Netanyahu–Eisenkot unity talks, the Swiss referendum outcome (54.3% back easing arms exports), and the Kamchatka M6.7 quake. The lead photo is a FLUX.1 [schnell] illustration, labelled (Ilustrasi); every other picture is drawn in code. All text is rendered by code — no AI image generator is used for text.
+A 1024×1024 broadsheet rendered from `broadsheet.html` with Playwright (`render.mjs`): 31 verified stories across 10 regions, led by the Spain election results (PP wins 132 seats, Vox climbs to 52, the right bloc clears a majority), the collapse of the Netanyahu–Eisenkot unity talks, the Swiss referendum outcome (54.3% back easing arms exports), and the Kamchatka M6.7 quake. The lead photo is a FLUX.1 [schnell] illustration, labelled (Ilustrasi); every other picture is drawn in code. All text is rendered by code — no AI image generator is used for text.
 
 ## Run
 
