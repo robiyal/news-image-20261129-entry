@@ -3,6 +3,7 @@
 // Program ini HANYA membuat direktori output dan menyalin file —
 // tidak pernah menghapus direktori /output atau isinya.
 import { copyFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -30,4 +31,8 @@ if (!copied.subarray(0, 8).equals(pngSig)) throw new Error('salinan entry.png bu
 if (!copied.subarray(copied.length - 12).equals(buf.subarray(buf.length - 12))) {
   throw new Error('salinan entry.png tidak berakhir dengan chunk IEND');
 }
-console.log(`copied entry.png (${buf.length} bytes) to ${outDir} (verified)`);
+// Verifikasi read-back penuh: hash SHA-256 salinan harus sama dengan sumber,
+// agar salinan yang rusak di tengah (bukan hanya terpotong) ikut ketahuan.
+const sha = (b) => createHash('sha256').update(b).digest('hex');
+if (sha(copied) !== sha(buf)) throw new Error('salinan entry.png tidak identik dengan sumber (sha256 berbeda)');
+console.log(`copied entry.png (${buf.length} bytes, sha256 ${sha(buf).slice(0, 12)}…) to ${outDir} (verified)`);
